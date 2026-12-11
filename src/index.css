@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html { background: #020617; color-scheme: dark; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+@keyframes blob { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-20px) scale(1.08); } }
+.blob { animation: blob 14s ease-in-out infinite; }
+
+@keyframes scan { 0% { transform: translateY(0); } 100% { transform: translateY(190px); } }
+.scan { animation: scan 2.6s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) { .blob, .scan { animation: none; } }

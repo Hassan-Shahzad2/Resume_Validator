@@ -154,10 +154,10 @@ This allows HR teams to maintain complete visibility over the recruitment pipeli
 
 ## Frontend
 
-* HTML5
-* CSS3
-* Tailwind CSS
-* JavaScript
+* React 19 + TypeScript
+* Vite 8
+* Tailwind CSS 4
+* Motion (animations) + Lucide icons
 
 ## AI & Automation
 
@@ -295,36 +295,41 @@ The project implements security practices using:
 
 # ⚙️ Local Setup
 
-## 1. Clone the Repository
+```bash
+git clone https://github.com/Hassan-Shahzad2/Resume_Validator.git
+cd Resume_Validator
+npm install
+npm run dev        # http://localhost:5173
+```
+
+The portal posts to the production n8n webhook by default. To use your own workflow, create `.env.local`:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
+VITE_WEBHOOK_URL=https://your-n8n-instance/webhook/HR
 ```
 
-## 2. Navigate to the Project
+The webhook receives `multipart/form-data` with `name`, `email`, `why_join` and `resume` (PDF, max 10 MB).
+
+> ⚠️ Do not expose private API keys or credentials in frontend code — keep Groq, Supabase and Gmail credentials inside n8n.
+
+## Build & deploy
 
 ```bash
-cd YOUR_REPOSITORY_NAME
+npm run build      # static files in ./dist
 ```
 
-## 3. Configure Your Services
+On **Render** (Static Site): build command `npm install && npm run build`, publish directory `dist`.
 
-Set up the required services:
+## Project structure
 
-* n8n webhook.
-* Groq API.
-* Supabase project.
-* Gmail integration.
-
-Update the application configuration with your own environment variables and API endpoints.
-
-For example:
-
-```javascript
-const WEBHOOK_URL = "YOUR_N8N_WEBHOOK_URL";
 ```
-
-> ⚠️ Do not expose private API keys or credentials in frontend code.
+├── index.html          # Vite entry
+├── src/
+│   ├── App.tsx         # hero, application form, upload, toasts, success dialog
+│   ├── main.tsx
+│   └── index.css       # Tailwind theme + background animations
+└── vite.config.ts
+```
 
 ---
 
@@ -392,9 +397,10 @@ Possible future improvements include:
 
 **Muhammad Hassan Shahzad**
 
-Computer Science Student | Software Developer | AI & Automation Enthusiast
+AI Systems Developer · AI & Automation
 
-* 💼 LinkedIn: www.linkedin.com/in/muhammad-hassan-182439388
+* 💼 LinkedIn: https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388
+* 🐙 GitHub: https://github.com/Hassan-Shahzad2
 
 ---
 
