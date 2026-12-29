@@ -12,7 +12,7 @@ The project also includes an **HR Admin Dashboard** that allows recruiters to mo
 
 🔗 **Candidate Portal:** https://resume-validator-0wgp.onrender.com/
 
-🔗 **HR Admin Dashboard:** seperately added on HR Admin repo
+🔗 **HR Admin Dashboard:** [separate repository](https://github.com/Hassan-Shahzad2/Admin_HR)
 
 🎥 **Project Demo / Screen Recording:** https://www.linkedin.com/posts/muhammad-hassan-182439388_artificialintelligence-ai-resumescreening-activity-7480897267533561857-cgvn?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAF914LIB8r7OodhiAc7WnBV5OE94-QfOb6c
 
