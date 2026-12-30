@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type DragEvent, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { AlertCircle, CheckCircle2, FileText, Info, Loader2, Mail, Send, Sparkles, Trash2, UploadCloud, User, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, Coffee, FileText, Info, Loader2, Mail, PlayCircle, Send, Sparkles, Trash2, UploadCloud, User, X } from "lucide-react";
+import { useEngine } from "./useEngine";
 
 /** n8n workflow: PDF → text → Groq evaluation → Supabase → Gmail decision email. */
 const WEBHOOK_URL = import.meta.env.VITE_WEBHOOK_URL ?? "https://hassan115.app.n8n.cloud/webhook/HR";
+const DEMO_MAIL = "mailto:contact.hassanshahzad@gmail.com?subject=Resume%20Screening%20demo&body=Hi%20Hassan%2C%20I%27d%20like%20to%20try%20Resume%20Screening.%20A%20good%20time%20for%20me%20is%3A%20";
+const DEMO_VIDEO = "https://www.linkedin.com/posts/muhammad-hassan-182439388_artificialintelligence-ai-resumescreening-activity-7480897267533561857-cgvn";
 const MAX_BYTES = 10 * 1024 * 1024;
 const MAX_WHY = 800;
 
@@ -29,6 +32,7 @@ export default function App() {
   const [done, setDone] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const input = useRef<HTMLInputElement>(null);
+  const { engine, submissionFailed } = useEngine();
 
   const toast = useCallback((type: Toast["type"], text: string) => {
     const id = Date.now() + Math.random();
@@ -101,6 +105,7 @@ export default function App() {
     } catch (err) {
       console.error("Submission error:", err);
       toast("error", "We couldn't submit your application. Please try again.");
+      submissionFailed();
     } finally {
       setLoading(false);
     }
@@ -138,11 +143,14 @@ export default function App() {
           </span>
         </a>
         <span className="hidden items-center gap-2 rounded-full border border-slate-700/60 bg-slate-900/50 px-4 py-1.5 text-xs font-medium text-slate-400 backdrop-blur sm:flex">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> AI engine online
+          <span className={`h-2 w-2 rounded-full ${engine === "on" ? "animate-pulse bg-emerald-400" : engine === "off" ? "bg-amber-300" : "bg-slate-500"}`} />
+          {engine === "on" ? "AI engine online" : engine === "off" ? "Available on request" : "Checking the engine"}
         </span>
       </header>
 
       <main className="relative mx-auto max-w-7xl px-6 pb-24 sm:px-8">
+        {engine === "off" && <DemoNotice />}
+
         {/* hero */}
         <section className="grid items-center gap-12 pt-6 lg:grid-cols-2 lg:pt-14">
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
@@ -181,7 +189,7 @@ export default function App() {
         </section>
 
         {/* form */}
-        <section className="mt-16 sm:mt-24">
+        {engine !== "off" && <section className="mt-16 sm:mt-24">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -304,7 +312,7 @@ export default function App() {
               </motion.button>
             </form>
           </motion.div>
-        </section>
+        </section>}
       </main>
 
       <footer className="relative pb-8 text-center text-xs text-slate-500">n8n · Groq LLM · Supabase · Gmail API</footer>
@@ -312,6 +320,40 @@ export default function App() {
       <SuccessModal open={done} onClose={() => setDone(false)} onReset={reset} />
       <Toasts toasts={toasts} dismiss={(id) => setToasts((t) => t.filter((x) => x.id !== id))} />
     </div>
+  );
+}
+
+/** A small sign on a string, shown while the n8n workflow is switched off. */
+function DemoNotice() {
+  return (
+    <motion.aside role="status" initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mx-auto mb-10 max-w-3xl">
+      <div className="sway">
+        <svg viewBox="0 0 240 46" className="mx-auto block h-[46px] w-60 text-slate-600" aria-hidden>
+          <path d="M120 8L26 46M120 8L214 46" stroke="currentColor" strokeWidth="2.5" fill="none" />
+          <circle cx="120" cy="8" r="7" className="fill-cyan-400" />
+        </svg>
+        <div className="flex flex-col items-center gap-5 rounded-3xl border border-white/10 bg-slate-900/80 p-6 text-center shadow-[0_30px_80px_-30px_rgba(2,6,23,0.9)] backdrop-blur-xl sm:flex-row sm:items-start sm:p-8 sm:text-left">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-cyan-400/10 text-cyan-300">
+            <Coffee size={27} />
+          </span>
+          <div>
+            <h2 className="font-display text-2xl font-bold tracking-tight text-white">Applications are taking a short break</h2>
+            <p className="mt-2 max-w-xl leading-relaxed text-slate-400">
+              ResumeScreen.AI is an independent project. To keep it free, the screening engine runs for demos instead of around the clock. If you'd like
+              to try it, send me a message and I'll gladly switch it on for you.
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-3 sm:justify-start">
+              <a href={DEMO_MAIL} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-400 px-5 py-2.5 font-semibold text-white transition hover:brightness-110">
+                <Mail size={18} /> Ask for a demo
+              </a>
+              <a href={DEMO_VIDEO} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-xl border border-slate-700 px-5 py-2.5 font-medium text-white transition hover:border-cyan-400/60">
+                <PlayCircle size={18} /> Watch it in action
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.aside>
   );
 }
 

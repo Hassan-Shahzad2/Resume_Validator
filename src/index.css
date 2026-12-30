@@ -14,4 +14,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 @keyframes scan { 0% { transform: translateY(0); } 100% { transform: translateY(190px); } }
 .scan { animation: scan 2.6s ease-in-out infinite alternate; }
 
-@media (prefers-reduced-motion: reduce) { .blob, .scan { animation: none; } }
+@keyframes sway { 0%,100% { transform: rotate(-.5deg); } 50% { transform: rotate(.5deg); } }
+.sway { transform-origin: 50% 8px; animation: sway 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) { .blob, .scan, .sway { animation: none; } }
